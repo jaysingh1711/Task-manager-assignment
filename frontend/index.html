@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple and modern Task Manager application." />
+  <title>Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  
+  <div class="video-background-placeholder"></div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <h1><i class="fa-solid fa-layer-group"></i> Task Manager</h1>
+      <p>Organize your work with simplicity and elegance</p>
+    </header>
+
+    <div id="alert-container"></div>
+
+    <form id="task-form" class="task-form">
+      <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off" required />
+      <button type="submit" id="add-task-btn"><i class="fa-solid fa-plus"></i> Add</button>
+    </form>
+
+    <div class="filter-container">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="incomplete">Active</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <div class="list-container">
+      <div id="loading" class="hidden">
+        <i class="fa-solid fa-circle-notch fa-spin"></i> Loading tasks...
+      </div>
+      
+      <ul id="task-list" class="task-list">
+        <!-- Tasks will be injected here -->
+      </ul>
+      
+      <div id="empty-state" class="empty-state hidden">
+        <i class="fa-solid fa-clipboard-check"></i>
+        <p>No tasks found. You're all caught up!</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
